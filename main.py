@@ -9,6 +9,10 @@ PREDICTION = (
 
 
 def main() -> None:
+    """Write the prediction (180 characters max) to entry.txt without a trailing newline.
+
+    Create the output directory if needed, using MAKEFUN_OUTPUT_DIR or /output.
+    """
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(PREDICTION, encoding="utf-8")
